@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Add to Cart Animation</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/cart.css" />
+  </head>
+  <body>
+    <button class="add-to-cart-btn" onclick="addToCart(this)">
+      <i class="ri-shopping-cart-2-line cart-icon"></i>
+      <div class="item-box"></div>
+      <span class="btn-text">Add to Cart</span>
+    </button>
+
+    <div class="success-toast" id="toast">Item added to cart! 🎉</div>
+
+    <script>
+      function addToCart(button) {
+        if (button.classList.contains("animating")) return;
+
+        button.classList.add("animating");
+        setTimeout(() => {
+          button.classList.remove("animating");
+          showToast();
+        }, 3000);
+
+        function showToast() {
+          const toast = document.getElementById("toast");
+          toast.classList.add("show");
+          setTimeout(() => {
+            toast.classList.remove("show");
+          }, 2000);
+        }
+      }
+    </script>
+  </body>
+</html>
